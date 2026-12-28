@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LABCOSP | Laboratorio Especializado Cosmetológico · Formulación y Maquila</title>
+    <meta name="description" content="Laboratorio especializado cosmetológico: investigación y desarrollo de fórmulas, maquila de productos cosméticos, cuidado capilar, skincare, control de calidad y cumplimiento NOM-259.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Lujo) & Plus Jakarta Sans (Moderna/Científica) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        cosmetic: {
+                            ivory: '#FAF9F6',       // Blanco cálido / marfil
+                            sand: '#F2EFE9',        // Crema suave secundario
+                            emerald: '#1B3B36',     // Verde salvia profundo / esmeralda oscuro
+                            emeraldDark: '#122925',
+                            champagne: '#C59B76',   // Oro rosado / champán
+                            champagneLight: '#DFC5AC',
+                            charcoal: '#1E242B'     // Carbón suave para lectura
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cosmetic-ivory text-cosmetic-charcoal font-sans antialiased selection:bg-cosmetic-champagne selection:text-white">
+
+    <!-- Barra Superior Informativa -->
+    <div class="bg-cosmetic-emeraldDark text-stone-300 text-xs py-2.5 border-b border-white/10 hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cosmetic-champagne"></i>
+                    Ciencia Cosmética &amp; Desarrollo de Marca · Cumplimiento <strong>NOM-259-SSA1 &amp; NOM-141</strong>
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-cosmetic-champagne"></i>
+                    Lotes Piloto y Producción a Escala
+                </span>
+            </div>
+            <div class="flex items-center space-x-5">
+                <a href="tel:+527770000000" class="hover:text-cosmetic-champagneLight transition flex items-center gap-1.5">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-cosmetic-champagne"></i>
+                    Asesoría Directa: +52 (777) 000 0000
+                </a>
+                <a href="mailto:contacto@labcosp.com" class="hover:text-cosmetic-champagneLight transition flex items-center gap-1.5">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-cosmetic-champagne"></i>
+                    contacto@labcosp.com
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación Principal -->
+    <header class="sticky top-0 z-50 bg-cosmetic-ivory/95 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo LABCOSP -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="w-11 h-11 bg-cosmetic-emerald rounded-2xl flex items-center justify-center border border-cosmetic-champagne/60 shadow-sm group-hover:bg-cosmetic-champagne transition-colors duration-300">
+                        <i data-lucide="droplets" class="w-5 h-5 text-cosmetic-champagne group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-2xl sm:text-3xl tracking-wide text-cosmetic-emerald block leading-none">
+                            LAB<span class="text-cosmetic-champagne">COSP</span>
+                        </span>
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500 block mt-1">
+                            Laboratorio Cosmetológico
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#servicios" class="text-sm font-medium text-cosmetic-charcoal hover:text-cosmetic-champagne transition">Servicios</a>
+                    <a href="#catalogo" class="text-sm font-medium text-cosmetic-charcoal hover:text-cosmetic-champagne transition">Catálogo de Formulación</a>
+                    <a href="#proceso" class="text-sm font-medium text-cosmetic-charcoal hover:text-cosmetic-champagne transition">Proceso</a>
+                    <a href="#calidad" class="text-sm font-medium text-cosmetic-charcoal hover:text-cosmetic-champagne transition">Calidad y Normativa</a>
+                    <a href="#contacto" class="text-sm font-medium text-cosmetic-charcoal hover:text-cosmetic-champagne transition">Contacto</a>
+                </nav>
+
+                <!-- Botón CTA Header -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="scrollToQuote()" class="bg-cosmetic-emerald hover:bg-cosmetic-emeraldDark text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-2 cursor-pointer border border-cosmetic-champagne/30">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-cosmetic-champagne"></i>
+                        <span>Cotizar Proyecto / Maquila</span>
+                    </button>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2.5 rounded-xl text-cosmetic-emerald hover:bg-cosmetic-sand focus:outline-none" aria-label="Abrir menú">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Menú Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cosmetic-ivory border-t border-stone-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-cosmetic-charcoal hover:bg-cosmetic-sand">Servicios</a>
+            <a href="#catalogo" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-cosmetic-charcoal hover:bg-cosmetic-sand">Catálogo de Formulación</a>
+            <a href="#proceso" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-cosmetic-charcoal hover:bg-cosmetic-sand">Proceso de Desarrollo</a>
+            <a href="#calidad" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-cosmetic-charcoal hover:bg-cosmetic-sand">Calidad y Normativa</a>
+            <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-cosmetic-charcoal hover:bg-cosmetic-sand">Contacto</a>
+            <div class="pt-3">
+                <button onclick="scrollToQuote(); toggleMobileMenu();" class="w-full bg-cosmetic-emerald text-white font-semibold py-3.5 rounded-xl shadow flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-cosmetic-champagne"></i>
+                    Cotizar Proyecto / Maquila
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección Hero Editorial & Científica -->
+    <section id="inicio" class="relative bg-cosmetic-emerald text-white overflow-hidden">
+        <!-- Textura de fondo sutil -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=2000&q=80" 
+                onerror="this.src='https://placehold.co/1920x1080/1B3B36/C59B76?text=LABCOSP+Ciencia+Cosmetologica'"
+                alt="Formulación cosmética y laboratorio de cuidado de la piel" 
+                class="w-full h-full object-cover opacity-20"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-cosmetic-emeraldDark via-cosmetic-emerald/95 to-cosmetic-emerald/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna Principal -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-cosmetic-champagne/40 text-cosmetic-champagneLight text-xs font-semibold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-cosmetic-champagne"></span>
+                        Clean Beauty · Ciencia Aplicada · Maquila Integral
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]">
+                        Ciencia cosmética que transforma tu visión en <span class="italic text-cosmetic-champagne">productos extraordinarios.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-200 max-w-2xl leading-relaxed font-normal">
+                        En <strong>LABCOSP</strong> somos tu laboratorio aliado en investigación, formulación a la medida, maquila y control de calidad cosmética. Creamos líneas de skincare, cuidado capilar y dermocosmética con eficacia comprobada y estricto apego a normatividad <strong>COFEPRIS / NOM-259</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <button onclick="scrollToQuote()" class="bg-cosmetic-champagne hover:bg-[#b58963] text-cosmetic-emeraldDark font-bold px-7 py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+                            <span>Cotizar Proyecto / Maquila</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                        <a href="#catalogo" class="bg-white/10 hover:bg-white/15 text-white border border-white/20 font-medium px-7 py-4 rounded-xl transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="flask-round" class="w-5 h-5 text-cosmetic-champagne"></i>
+                            <span>Explorar Fórmulas Base</span>
+                        </a>
+                    </div>
+
+                    <!-- Métricas Clave -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/15">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cosmetic-champagne">100%</p>
+                            <p class="text-xs sm:text-sm text-stone-300 mt-0.5">Fórmulas personalizadas y exclusivas</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-white">NOM-259</p>
+                            <p class="text-xs sm:text-sm text-stone-300 mt-0.5">Buenas prácticas de manufactura</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cosmetic-champagne">Flexibles</p>
+                            <p class="text-xs sm:text-sm text-stone-300 mt-0.5">Lotes piloto y producción escalable</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Visual Interactiva de Especialidades -->
+                <div class="lg:col-span-5">
+                    <div class="bg-cosmetic-ivory text-cosmetic-charcoal p-6 sm:p-8 rounded-3xl shadow-2xl border border-cosmetic-champagne/30">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-200">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-cosmetic-champagne">Líneas de Desarrollo</span>
+                                <h2 class="font-serif text-2xl font-bold text-cosmetic-emerald">Inicia tu Línea Cosmética</h2>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-cosmetic-sand flex items-center justify-center text-cosmetic-emerald">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-cosmetic-champagne"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 mb-6">
+                            <button onclick="quickSelectService('Maquila Completa de Marca Propia')" class="w-full text-left p-3.5 rounded-2xl bg-cosmetic-sand/70 hover:bg-cosmetic-sand border border-stone-200/80 hover:border-cosmetic-champagne transition flex items-center justify-between group cursor-pointer">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="w-9 h-9 rounded-xl bg-cosmetic-emerald text-cosmetic-champagne flex items-center justify-center font-serif font-bold text-base">I</span>
+                                    <div>
+                                        <p class="text-sm font-bold text-cosmetic-emerald group-hover:text-cosmetic-champagne transition">Skincare &amp; Dermocosmética</p>
+                                        <p class="text-xs text-stone-500">Sérums, cremas anti-edad, limpiadores, solares</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 group-hover:text-cosmetic-champagne"></i>
+                            </button>
+
+                            <button onclick="quickSelectService('Desarrollo de Fórmula a la Medida')" class="w-full text-left p-3.5 rounded-2xl bg-cosmetic-sand/70 hover:bg-cosmetic-sand border border-stone-200/80 hover:border-cosmetic-champagne transition flex items-center justify-between group cursor-pointer">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="w-9 h-9 rounded-xl bg-cosmetic-emerald text-cosmetic-champagne flex items-center justify-center font-serif font-bold text-base">II</span>
+                                    <div>
+                                        <p class="text-sm font-bold text-cosmetic-emerald group-hover:text-cosmetic-champagne transition">Cuidado Capilar Profesional</p>
+                                        <p class="text-xs text-stone-500">Shampoos sin sulfatos, mascarillas, tónicos</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 group-hover:text-cosmetic-champagne"></i>
+                            </button>
+
+                            <button onclick="quickSelectService('Maquila de Línea Corporal y Spa')" class="w-full text-left p-3.5 rounded-2xl bg-cosmetic-sand/70 hover:bg-cosmetic-sand border border-stone-200/80 hover:border-cosmetic-champagne transition flex items-center justify-between group cursor-pointer">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="w-9 h-9 rounded-xl bg-cosmetic-emerald text-cosmetic-champagne flex items-center justify-center font-serif font-bold text-base">III</span>
+                                    <div>
+                                        <p class="text-sm font-bold text-cosmetic-emerald group-hover:text-cosmetic-champagne transition">Cuidado Corporal &amp; Spa</p>
+                                        <p class="text-xs text-stone-500">Mantecas corporales, exfoliantes, aceites botánicos</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 group-hover:text-cosmetic-champagne"></i>
+                            </button>
+
+                            <button onclick="quickSelectService('Control de Calidad y Estabilidad')" class="w-full text-left p-3.5 rounded-2xl bg-cosmetic-sand/70 hover:bg-cosmetic-sand border border-stone-200/80 hover:border-cosmetic-champagne transition flex items-center justify-between group cursor-pointer">
+                                <div class="flex items-center gap-3.5">
+                                    <span class="w-9 h-9 rounded-xl bg-cosmetic-emerald text-cosmetic-champagne flex items-center justify-center font-serif font-bold text-base">IV</span>
+                                    <div>
+                                        <p class="text-sm font-bold text-cosmetic-emerald group-hover:text-cosmetic-champagne transition">Análisis &amp; Asesoría Regulatoria</p>
+                                        <p class="text-xs text-stone-500">Pruebas de estabilidad, microbiología y NOM-141</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 group-hover:text-cosmetic-champagne"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-cosmetic-emerald/5 rounded-2xl p-3.5 border border-cosmetic-emerald/10 flex items-center gap-3">
+                            <i data-lucide="leaf" class="w-5 h-5 text-cosmetic-emerald shrink-0"></i>
+                            <p class="text-xs text-stone-600">
+                                Formulamos con <strong>activos de grado dermatológico</strong> y opciones limpias, veganas y libres de parabenos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios Principales (B2B y Desarrollo de Marca) -->
+    <section id="servicios" class="py-24 bg-cosmetic-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-cosmetic-champagne font-bold text-xs uppercase tracking-[0.2em]">Soluciones Integrales B2B</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cosmetic-emerald mt-2">
+                    De la idea al anaquel con respaldo científico
+                </h2>
+                <p class="text-stone-600 mt-4 text-base sm:text-lg leading-relaxed">
+                    Acompañamos a emprendedores, dermatólogos, spas y marcas consolidadas en cada fase del ciclo de vida de sus productos cosméticos.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-7">
+                <!-- Servicio 1 -->
+                <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md hover:border-cosmetic-champagne transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cosmetic-sand text-cosmetic-emerald flex items-center justify-center mb-6">
+                            <i data-lucide="microscope" class="w-6 h-6 text-cosmetic-champagne"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-cosmetic-emerald mb-3">
+                            Investigación y Desarrollo (I+D)
+                        </h3>
+                        <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                            Diseño de fórmulas cosméticas exclusivas a la medida en skincare, haircare, bodycare y dermocosmética, seleccionando texturas, aromas y activos de vanguardia.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 pt-4 border-t border-stone-100 text-xs text-stone-600 font-medium">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cosmetic-champagne"></i> Prototipos y muestras de laboratorio</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cosmetic-champagne"></i> Propiedad intelectual de fórmula</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md hover:border-cosmetic-champagne transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cosmetic-sand text-cosmetic-emerald flex items-center justify-center mb-6">
+                            <i data-lucide="factory" class="w-6 h-6 text-cosmetic-champagne"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-cosmetic-emerald mb-3">
+                            Maquila y Fabricación
+                        </h3>
+                        <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                            Manufactura bajo estrictos protocolos de sanitización y control de proceso. Nos adaptamos desde lotes piloto para validación de mercado hasta producciones a gran escala.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 pt-4 border-t border-stone-100 text-xs text-stone-600 font-medium">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cosmetic-champagne"></i> Emulsificación, llenado y lotificado</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cosmetic-champagne"></i> Acondicionamiento y codificado</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md hover:border-cosmetic-champagne transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cosmetic-sand text-cosmetic-emerald flex items-center justify-center mb-6">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-cosmetic-champagne"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-cosmetic-emerald mb-3">
+                            Control de Calidad y Estabilidad
+                        </h3>
+                        <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                            Análisis fisicoquímicos (pH, viscosidad, densidad, organolépticos) y microbiológicos en cada lote para garantizar la inocuidad y vida de anaquel del producto.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 pt-4 border-t border-stone-100 text-xs text-stone-600 font-medium">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cosmetic-champagne"></i> Estabilidad acelerada y anaquel</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cosmetic-champagne"></i> Compatibilidad fórmula - envase</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm hover:shadow-md hover:border-cosmetic-champagne transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cosmetic-sand text-cosmetic-emerald flex items-center justify-center mb-6">
+                            <i data-lucide="file-check-2" class="w-6 h-6 text-cosmetic-champagne"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-cosmetic-emerald mb-3">
+                            Asesoría Regulatoria y Etiquetado
+                        </h3>
+                        <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                            Acompañamiento técnico-legal para que tu línea cumpla con la normativa sanitaria mexicana y comercialice con total seguridad en tiendas y marketplaces.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 pt-4 border-t border-stone-100 text-xs text-stone-600 font-medium">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cosmetic-champagne"></i> Revisión NOM-141-SSA1/SCFI</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cosmetic-champagne"></i> Dossier técnico y nomenclatura INCI</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo Interactivo de Bases y Productos Cosméticos -->
+    <section id="catalogo" class="py-24 bg-cosmetic-sand/60 border-y border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="text-cosmetic-champagne font-bold text-xs uppercase tracking-[0.2em]">Catálogo de Formulación</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cosmetic-emerald mt-2">
+                    Bases Cosméticas y Desarrollos Listos para Personalizar
+                </h2>
+                <p class="text-stone-600 mt-3 text-base sm:text-lg">
+                    Explora nuestras líneas por categoría o busca activos específicos. Agrega los productos de tu interés a tu <strong>Lista de Cotización / Muestra</strong>.
+                </p>
+            </div>
+
+            <!-- Barra de Filtros y Buscador -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-stone-200/90 mb-10 flex flex-col lg:flex-row justify-between items-center gap-4">
+                <!-- Pestañas de Categorías -->
+                <div id="category-filters" class="flex flex-wrap justify-center lg:justify-start gap-2 w-full lg:w-auto">
+                    <button data-category="todos" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cosmetic-emerald text-white transition cursor-pointer">
+                        Todos (12)
+                    </button>
+                    <button data-category="skincare" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cosmetic-sand text-cosmetic-charcoal hover:bg-stone-200 transition cursor-pointer">
+                        Skincare / Facial
+                    </button>
+                    <button data-category="capilar" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cosmetic-sand text-cosmetic-charcoal hover:bg-stone-200 transition cursor-pointer">
+                        Cuidado Capilar
+                    </button>
+                    <button data-category="corporal" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cosmetic-sand text-cosmetic-charcoal hover:bg-stone-200 transition cursor-pointer">
+                        Corporal y Spa
+                    </button>
+                    <button data-category="dermo" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cosmetic-sand text-cosmetic-charcoal hover:bg-stone-200 transition cursor-pointer">
+                        Dermocosmética
+                    </button>
+                </div>
+
+                <!-- Buscador de Activos o Productos -->
+                <div class="relative w-full lg:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="product-search" 
+                        placeholder="Buscar activo o producto (ej. Hialurónico)..." 
+                        class="w-full pl-10 pr-4 py-2.5 bg-cosmetic-ivory border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cosmetic-champagne focus:border-transparent"
+                    >
+                </div>
+            </div>
+
+            <!-- Grid Dinámico de Productos Cosméticos -->
+            <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Se renderiza dinámicamente vía JavaScript -->
+            </div>
+
+            <!-- Barra Flotante de Resumen de Selección -->
+            <div id="quote-cart-bar" class="hidden mt-10 bg-cosmetic-emerald text-white p-5 sm:p-6 rounded-2xl shadow-xl border border-cosmetic-champagne/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-cosmetic-champagne text-cosmetic-emeraldDark flex items-center justify-center font-serif font-bold text-xl shrink-0" id="selected-count">
+                        0
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base">Fórmulas en tu Lista de Cotización / Muestra</h3>
+                        <p class="text-xs text-stone-300 line-clamp-1" id="selected-list-preview">Ningún producto seleccionado aún.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button onclick="clearSelectedProducts()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-stone-300 hover:text-white border border-white/20 hover:bg-white/10 transition cursor-pointer">
+                        Limpiar
+                    </button>
+                    <button onclick="scrollToQuote()" class="flex-1 sm:flex-none bg-cosmetic-champagne hover:bg-[#b58963] text-cosmetic-emeraldDark font-bold text-sm px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Solicitar Cotización</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proceso de Trabajo Paso a Paso (4 Etapas) -->
+    <section id="proceso" class="py-24 bg-cosmetic-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-cosmetic-champagne font-bold text-xs uppercase tracking-[0.2em]">Metodología LABCOSP</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cosmetic-emerald mt-2">
+                    Tu marca propia en 4 etapas claras
+                </h2>
+                <p class="text-stone-600 mt-3 text-base sm:text-lg">
+                    Un flujo transparente, ágil y respaldado por químicos cosmetólogos en cada paso.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Etapa 1 -->
+                <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-serif text-4xl font-bold text-cosmetic-champagne">01</span>
+                        <div class="w-10 h-10 rounded-xl bg-cosmetic-sand flex items-center justify-center text-cosmetic-emerald">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cosmetic-emerald mb-2">Briefing y Concepto</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Definimos el perfil de tu consumidor, beneficios buscados, activos estrella, textura deseada, presentación de envase y volumen objetivo.
+                    </p>
+                </div>
+
+                <!-- Etapa 2 -->
+                <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-serif text-4xl font-bold text-cosmetic-champagne">02</span>
+                        <div class="w-10 h-10 rounded-xl bg-cosmetic-sand flex items-center justify-center text-cosmetic-emerald">
+                            <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cosmetic-emerald mb-2">Desarrollo de Muestra</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Nuestro equipo de I+D formula prototipos en laboratorio para que evalúes sensorialidad, absorción, aroma y eficacia hasta aprobar la fórmula final.
+                    </p>
+                </div>
+
+                <!-- Etapa 3 -->
+                <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-serif text-4xl font-bold text-cosmetic-champagne">03</span>
+                        <div class="w-10 h-10 rounded-xl bg-cosmetic-sand flex items-center justify-center text-cosmetic-emerald">
+                            <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cosmetic-emerald mb-2">Estabilidad y Calidad</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Sometemos la fórmula a pruebas fisicoquímicas, microbiológicas y de compatibilidad con tu envase, además de validar la tabla INCI para etiqueta.
+                    </p>
+                </div>
+
+                <!-- Etapa 4 -->
+                <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-serif text-4xl font-bold text-cosmetic-champagne">04</span>
+                        <div class="w-10 h-10 rounded-xl bg-cosmetic-sand flex items-center justify-center text-cosmetic-emerald">
+                            <i data-lucide="package-check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-cosmetic-emerald mb-2">Producción y Envasado</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Manufactura en planta bajo norma NOM-259, llenado, etiquetado, codificado de lote/caducidad y entrega de producto terminado listo para venta.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estándares de Calidad y Certificaciones -->
+    <section id="calidad" class="py-24 bg-cosmetic-emerald text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-cosmetic-champagne font-bold text-xs uppercase tracking-[0.2em]">Garantía &amp; Seguridad</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
+                        Estándares farmacéuticos aplicados a la cosmética
+                    </h2>
+                    <p class="text-stone-300 text-base leading-relaxed">
+                        La reputación de tu marca depende de la seguridad y consistencia de cada frasco. En <strong>LABCOSP</strong> operamos bajo rigurosos controles sanitarios y trazabilidad total de materias primas.
+                    </p>
+                    <div class="pt-2">
+                        <button onclick="scrollToQuote()" class="bg-cosmetic-champagne hover:bg-[#b58963] text-cosmetic-emeraldDark font-bold text-sm px-6 py-3.5 rounded-xl transition inline-flex items-center gap-2 cursor-pointer">
+                            <span>Solicitar Ficha Técnica de Calidad</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+                    <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-cosmetic-champagne/50 transition">
+                        <div class="w-11 h-11 rounded-2xl bg-cosmetic-champagne/20 text-cosmetic-champagne flex items-center justify-center mb-4">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Buenas Prácticas (NOM-259-SSA1)</h3>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Instalaciones sanitizadas, agua purificada grado cosmético/farmacéutico y control estricto de higiene en cada etapa de manufactura.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-cosmetic-champagne/50 transition">
+                        <div class="w-11 h-11 rounded-2xl bg-cosmetic-champagne/20 text-cosmetic-champagne flex items-center justify-center mb-4">
+                            <i data-lucide="leaf" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Opciones Clean, Veganas &amp; Cruelty-Free</h3>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Formulaciones libres de parabenos, sulfatos agresivos y petrolatos, con materias primas de origen botánico y biotecnológico no testeadas en animales.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-cosmetic-champagne/50 transition">
+                        <div class="w-11 h-11 rounded-2xl bg-cosmetic-champagne/20 text-cosmetic-champagne flex items-center justify-center mb-4">
+                            <i data-lucide="scan-barcode" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Trazabilidad Total por Lote</h3>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Cada producción cuenta con certificado de análisis (CoA), retención de contramuestra y rastreo completo desde el proveedor del activo hasta el envase final.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-cosmetic-champagne/50 transition">
+                        <div class="w-11 h-11 rounded-2xl bg-cosmetic-champagne/20 text-cosmetic-champagne flex items-center justify-center mb-4">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Activos Dermatológicamente Probados</h3>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Trabajamos con casas químicas líderes a nivel mundial para incorporar péptidos, retinoides, niacinamida, ácido hialurónico y extractos estandarizados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Cotizador y Contacto Interactivo -->
+    <section id="contacto" class="py-24 bg-cosmetic-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10">
+                
+                <!-- Formulario de Cotización -->
+                <div id="cotizar" class="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl shadow-lg border border-stone-200/90">
+                    <div class="mb-8">
+                        <span class="text-cosmetic-champagne font-bold text-xs uppercase tracking-[0.2em]">Propuesta Personalizada</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cosmetic-emerald mt-1">
+                            Cotiza tu Proyecto o Maquila
+                        </h2>
+                        <p class="text-stone-600 text-sm mt-2">
+                            Completa los datos de tu marca o proyecto. Si seleccionaste fórmulas del catálogo, aparecerán cargadas automáticamente abajo.
+                        </p>
+                    </div>
+
+                    <form id="quote-form" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Nombre Completo *</label>
+                                <input type="text" id="nombre" required placeholder="Dra. Valeria Ríos" class="w-full px-4 py-3 rounded-xl bg-cosmetic-ivory border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-cosmetic-champagne">
+                            </div>
+                            <div>
+                                <label for="marca" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Marca / Empresa *</label>
+                                <input type="text" id="marca" required placeholder="Botánica Dermocosmética" class="w-full px-4 py-3 rounded-xl bg-cosmetic-ivory border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-cosmetic-champagne">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Correo Electrónico *</label>
+                                <input type="email" id="email" required placeholder="contacto@tumarca.com" class="w-full px-4 py-3 rounded-xl bg-cosmetic-ivory border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-cosmetic-champagne">
+                            </div>
+                            <div>
+                                <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Teléfono / WhatsApp *</label>
+                                <input type="tel" id="telefono" required placeholder="+52 (777) 123 4567" class="w-full px-4 py-3 rounded-xl bg-cosmetic-ivory border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-cosmetic-champagne">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="tipo_servicio" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Modalidad de Servicio *</label>
+                                <select id="tipo_servicio" class="w-full px-4 py-3 rounded-xl bg-cosmetic-ivory border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-cosmetic-champagne">
+                                    <option value="Maquila Completa de Marca Propia">Maquila Completa (Fórmula + Fabricación + Envasado)</option>
+                                    <option value="Desarrollo de Fórmula a la Medida">Desarrollo de Fórmula Exclusiva (I+D)</option>
+                                    <option value="Maquila con Fórmula del Cliente">Maquila con Fórmula Propia del Cliente</option>
+                                    <option value="Control de Calidad y Estabilidad">Análisis de Control de Calidad / Estabilidad</option>
+                                    <option value="Asesoría Regulatoria NOM-141 / COFEPRIS">Asesoría Regulatoria y Etiquetado</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="volumen" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Volumen Estimado Inicial *</label>
+                                <select id="volumen" class="w-full px-4 py-3 rounded-xl bg-cosmetic-ivory border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-cosmetic-champagne">
+                                    <option value="Lote Piloto (100 - 300 piezas)">Lote Piloto / Lanzamiento (100 – 300 piezas)</option>
+                                    <option value="Lote Comercial (300 - 1,000 piezas)">Lote Comercial (300 – 1,000 piezas)</option>
+                                    <option value="Producción Media (1,000 - 5,000 piezas)">Producción Media (1,000 – 5,000 piezas)</option>
+                                    <option value="Gran Escala (+5,000 piezas)">Gran Escala (+5,000 piezas)</option>
+                                    <option value="Solo Desarrollo / Análisis">Solo Desarrollo de Muestra o Análisis</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="detalles" class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Productos de Interés, Activos y Comentarios *</label>
+                            <textarea id="detalles" rows="4" required placeholder="Cuéntanos sobre los productos que deseas desarrollar (ej. Sérum con Ácido Hialurónico 30ml, Shampoo sin sulfatos 250ml, crema hidratante facial...)" class="w-full px-4 py-3 rounded-xl bg-cosmetic-ivory border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-cosmetic-champagne"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-cosmetic-emerald hover:bg-cosmetic-emeraldDark text-white font-bold py-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base cursor-pointer">
+                            <i data-lucide="send" class="w-5 h-5 text-cosmetic-champagne"></i>
+                            <span>Generar Solicitud de Cotización</span>
+                        </button>
+                    </form>
+
+                    <!-- Confirmación de Solicitud -->
+                    <div id="quote-success" class="hidden mt-6 p-6 rounded-2xl bg-cosmetic-sand border border-cosmetic-champagne/50 text-cosmetic-charcoal">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-cosmetic-emerald text-cosmetic-champagne flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-6 h-6"></i>
+                            </div>
+                            <div class="space-y-3">
+                                <h3 class="font-serif text-2xl font-bold text-cosmetic-emerald">¡Solicitud registrada con éxito!</h3>
+                                <p class="text-sm text-stone-700 leading-relaxed" id="quote-folio-msg">
+                                    Hemos recibido tu requerimiento. Un especialista de desarrollo cosmético te contactará pronto.
+                                </p>
+                                <div class="flex flex-wrap gap-3 pt-1">
+                                    <a id="whatsapp-direct-link" href="https://wa.me/527770000000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        <span>Dar seguimiento por WhatsApp</span>
+                                    </a>
+                                    <button onclick="resetQuoteForm()" class="text-xs font-bold uppercase tracking-wider text-cosmetic-emerald hover:underline px-3 py-2 cursor-pointer">
+                                        Nueva cotización
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Información de Contacto Directo -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-cosmetic-emerald text-white p-8 rounded-3xl shadow-lg">
+                        <span class="text-cosmetic-champagne font-bold text-xs uppercase tracking-[0.2em]">Atención Especializada</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1 mb-6">
+                            Conecta con nuestro Laboratorio
+                        </h3>
+
+                        <div class="space-y-5 text-sm">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-cosmetic-champagne shrink-0">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Planta y Laboratorio LABCOSP</p>
+                                    <p class="text-stone-300 mt-0.5">Morelos, México · Envíos de muestras y producción a toda la República Mexicana.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-cosmetic-champagne shrink-0">
+                                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Teléfono y WhatsApp Comercial</p>
+                                    <p class="text-stone-300 mt-0.5">+52 (777) 000 0000</p>
+                                    <a href="https://wa.me/527770000000?text=Hola%20LABCOSP,%20me%20interesa%20cotizar%20un%20proyecto%20cosm%C3%A9tico." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cosmetic-champagneLight hover:underline mt-1">
+                                        Iniciar chat en WhatsApp <i data-lucide="external-link" class="w-3 h-3"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-cosmetic-champagne shrink-0">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Correo de Proyectos</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span id="email-text" class="text-stone-300">contacto@labcosp.com</span>
+                                        <button onclick="copyEmail()" class="text-xs bg-white/10 hover:bg-white/20 text-cosmetic-champagneLight px-2.5 py-1 rounded-lg transition cursor-pointer">
+                                            Copiar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-cosmetic-champagne shrink-0">
+                                    <i data-lucide="clock" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Horario de Atención</p>
+                                    <p class="text-stone-300 mt-0.5">Lunes a Viernes: 9:00 AM – 6:00 PM<br>Citas presenciales y asesoría virtual previa agenda.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Garantía de Confidencialidad (NDA) -->
+                    <div class="bg-cosmetic-sand p-6 rounded-3xl border border-stone-200/90 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-white text-cosmetic-emerald flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="lock" class="w-5 h-5 text-cosmetic-champagne"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-cosmetic-emerald">Confidencialidad Garantizada (NDA)</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed mt-1">
+                                Protegemos la propiedad intelectual de tu marca. Todos nuestros desarrollos a la medida cuentan con acuerdo de confidencialidad y exclusividad de fórmula.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cosmetic-emeraldDark text-stone-400 py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-cosmetic-champagne rounded-xl flex items-center justify-center text-cosmetic-emeraldDark">
+                            <i data-lucide="droplets" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-serif font-bold text-2xl text-white">LAB<span class="text-cosmetic-champagne">COSP</span></span>
+                    </div>
+                    <p class="text-sm max-w-md leading-relaxed">
+                        Laboratorio especializado cosmetológico dedicado a la investigación, formulación, maquila y control de calidad de productos para el cuidado de la piel, cabello y bienestar personal.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-xs uppercase tracking-[0.15em] mb-4">Especialidades</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#catalogo" class="hover:text-cosmetic-champagneLight transition">Skincare &amp; Facial</a></li>
+                        <li><a href="#catalogo" class="hover:text-cosmetic-champagneLight transition">Cuidado Capilar</a></li>
+                        <li><a href="#catalogo" class="hover:text-cosmetic-champagneLight transition">Corporal y Spa</a></li>
+                        <li><a href="#catalogo" class="hover:text-cosmetic-champagneLight transition">Dermocosmética</a></li>
+                        <li><a href="#servicios" class="hover:text-cosmetic-champagneLight transition">Asesoría NOM-141 / COFEPRIS</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-xs uppercase tracking-[0.15em] mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#servicios" class="hover:text-cosmetic-champagneLight transition">Servicios B2B</a></li>
+                        <li><a href="#catalogo" class="hover:text-cosmetic-champagneLight transition">Catálogo de Formulación</a></li>
+                        <li><a href="#proceso" class="hover:text-cosmetic-champagneLight transition">Proceso de Desarrollo</a></li>
+                        <li><a href="#calidad" class="hover:text-cosmetic-champagneLight transition">Calidad y Normativa</a></li>
+                        <li><a href="#cotizar" class="hover:text-cosmetic-champagneLight transition">Cotizar Maquila</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs gap-4">
+                <p>&copy; <span id="current-year"></span> LABCOSP · Laboratorio Especializado Cosmetológico. Todos los derechos reservados.</p>
+                <p class="text-stone-500">Clean Beauty &amp; Science · NOM-259-SSA1 · NOM-141</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-cosmetic-emeraldDark text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-cosmetic-champagne/40 flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="sparkles" class="w-4 h-4 text-cosmetic-champagne shrink-0"></i>
+            <span id="toast-message">Acción completada</span>
+        </div>
+    </div>
+
+    <!-- Lógica Interactiva en JavaScript -->
+    <script>
+        // Catálogo de Bases y Productos Cosméticos
+        const cosmeticProducts = [
+            // Skincare / Facial
+            {
+                id: 'skin-1',
+                category: 'skincare',
+                categoryLabel: 'Skincare / Facial',
+                title: 'Sérum Hidratante Ácido Hialurónico 2%',
+                actives: 'Ácido Hialurónico Multi-peso + Pantenol (B5)',
+                description: 'Fórmula ligera de rápida absorción con triple peso molecular para hidratación profunda y efecto relleno inmediato.',
+                icon: 'droplet'
+            },
+            {
+                id: 'skin-2',
+                category: 'skincare',
+                categoryLabel: 'Skincare / Facial',
+                title: 'Crema Facial Anti-Edad & Firmeza',
+                actives: 'Péptidos Biomiméticos + Bakuchiol + Escualano',
+                description: 'Emulsión sedosa nutritiva que mejora la elasticidad cutánea y atenúa líneas de expresión sin sensación grasa.',
+                icon: 'sparkles'
+            },
+            {
+                id: 'skin-3',
+                category: 'skincare',
+                categoryLabel: 'Skincare / Facial',
+                title: 'Gel Limpiador Facial Suave (Syndet)',
+                actives: 'Tensioactivos de Coco + Extracto de Té Verde',
+                description: 'Limpieza purificante respetuosa con la barrera cutánea y pH fisiológico 5.5, ideal para todo tipo de piel.',
+                icon: 'bubbles'
+            },
+            // Cuidado Capilar
+            {
+                id: 'cap-1',
+                category: 'capilar',
+                categoryLabel: 'Cuidado Capilar',
+                title: 'Shampoo Reparador Libre de Sulfatos',
+                actives: 'Queratina Hidrolizada + Aminoácidos + Romero',
+                description: 'Limpieza suave libre de sulfatos, sal y parabenos que fortalece la fibra capilar y prolonga el brillo.',
+                icon: 'wind'
+            },
+            {
+                id: 'cap-2',
+                category: 'capilar',
+                categoryLabel: 'Cuidado Capilar',
+                title: 'Mascarilla Capilar Nutritiva Intensiva',
+                actives: 'Aceite de Argán + Manteca de Karité + Ceramidas',
+                description: 'Tratamiento profundo anti-frizz que restaura la suavidad y elasticidad en cabello seco o procesado.',
+                icon: 'heart'
+            },
+            {
+                id: 'cap-3',
+                category: 'capilar',
+                categoryLabel: 'Cuidado Capilar',
+                title: 'Tónico Capilar Fortalecedor Anticaída',
+                actives: 'Biotina + Cafeína + Extracto de Ortiga',
+                description: 'Loción ligera de aplicación directa en cuero cabelludo que estimula la microcirculación y densidad capilar.',
+                icon: 'sprout'
+            },
+            // Corporal y Spa
+            {
+                id: 'corp-1',
+                category: 'corporal',
+                categoryLabel: 'Corporal y Spa',
+                title: 'Manteca Corporal Ultra Hidratante',
+                actives: 'Manteca de Cacao + Karité + Vitamina E',
+                description: 'Textura rica y envolvente de rápida absorción que nutre profundamente zonas secas dejando acabado aterciopelado.',
+                icon: 'sun'
+            },
+            {
+                id: 'corp-2',
+                category: 'corporal',
+                categoryLabel: 'Corporal y Spa',
+                title: 'Exfoliante Corporal Botánico & Azúcar',
+                actives: 'Cristales Naturales + Aceite de Almendras + Lavanda',
+                description: 'Renovación celular suave ideal para protocolos de spa y cuidado corporal en casa con aceites esenciales.',
+                icon: 'flower-2'
+            },
+            {
+                id: 'corp-3',
+                category: 'corporal',
+                categoryLabel: 'Corporal y Spa',
+                title: 'Aceite Seco Corporal Iluminador',
+                actives: 'Aceite de Jojoba + Marula + Rosa Mosqueta',
+                description: 'Blend de aceites botánicos ligeros que nutren piel y cabello sin dejar residuo oleoso.',
+                icon: 'droplets'
+            },
+            // Dermocosmética
+            {
+                id: 'derm-1',
+                category: 'dermo',
+                categoryLabel: 'Dermocosmética',
+                title: 'Protector Solar Fluido FPS 50+ Toque Seco',
+                actives: 'Filtros Fotoestables UVA/UVB + Niacinamida',
+                description: 'Protección solar de amplio espectro con acabado invisible, resistente al agua y libre de efecto blanco.',
+                icon: 'shield'
+            },
+            {
+                id: 'derm-2',
+                category: 'dermo',
+                categoryLabel: 'Dermocosmética',
+                title: 'Sérum Seborregulador & Poros',
+                actives: 'Niacinamida 10% + Zinc PCA + Ácido Salicílico',
+                description: 'Tratamiento dermocosmético para pieles mixtas a grasas que equilibra la producción de sebo y unifica textura.',
+                icon: 'flask-round'
+            },
+            {
+                id: 'derm-3',
+                category: 'dermo',
+                categoryLabel: 'Dermocosmética',
+                title: 'Bálsamo Reparador de Barrera Cutánea',
+                actives: 'Centella Asiática (Madecassoside) + Ceramidas NP',
+                description: 'Fórmula calmante intensiva para pieles sensibilizadas, post-procedimientos estéticos o resequedad extrema.',
+                icon: 'plus-circle'
+            }
+        ];
+
+        // Estado de la aplicación
+        let currentCategory = 'todos';
+        let searchQuery = '';
+        let selectedProducts = new Set();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            renderProducts();
+            lucide.createIcons();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Menú móvil
+            document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                });
+            });
+
+            // Filtros por categoría
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-cosmetic-emerald', 'text-white', 'font-bold');
+                        b.classList.add('bg-cosmetic-sand', 'text-cosmetic-charcoal', 'font-semibold');
+                    });
+                    e.currentTarget.classList.remove('bg-cosmetic-sand', 'text-cosmetic-charcoal', 'font-semibold');
+                    e.currentTarget.classList.add('bg-cosmetic-emerald', 'text-white', 'font-bold');
+
+                    currentCategory = e.currentTarget.getAttribute('data-category');
+                    renderProducts();
+                });
+            });
+
+            // Buscador en tiempo real
+            document.getElementById('product-search').addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                renderProducts();
+            });
+
+            // Envío de formulario
+            document.getElementById('quote-form').addEventListener('submit', handleQuoteSubmit);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Renderizar tarjetas del catálogo cosmético
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            
+            const filtered = cosmeticProducts.filter(item => {
+                const matchesCat = currentCategory === 'todos' || item.category === currentCategory;
+                const matchesSearch = !searchQuery || 
+                    item.title.toLowerCase().includes(searchQuery) ||
+                    item.actives.toLowerCase().includes(searchQuery) ||
+                    item.description.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-stone-200">
+                        <p class="text-stone-600 font-medium">No encontramos fórmulas con "${searchQuery}".</p>
+                        <button onclick="resetFilters()" class="mt-3 text-sm text-cosmetic-champagne font-bold hover:underline cursor-pointer">
+                            Ver todo el catálogo cosmético
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const isSelected = selectedProducts.has(product.title);
+                return `
+                    <div class="bg-white rounded-3xl p-6 border ${isSelected ? 'border-cosmetic-champagne ring-2 ring-cosmetic-champagne/25' : 'border-stone-200/90 hover:border-stone-300'} shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cosmetic-sand text-cosmetic-emerald">
+                                    ${product.categoryLabel}
+                                </span>
+                                <div class="w-9 h-9 rounded-xl bg-cosmetic-ivory text-cosmetic-champagne flex items-center justify-center shrink-0 border border-stone-200/70">
+                                    <i data-lucide="${product.icon}" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-serif font-bold text-xl text-cosmetic-emerald leading-snug mb-2">
+                                ${product.title}
+                            </h3>
+                            <p class="text-xs font-semibold text-cosmetic-champagne mb-2.5">
+                                Activos clave: ${product.actives}
+                            </p>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                                ${product.description}
+                            </p>
+                        </div>
+
+                        <button 
+                            onclick="toggleProductSelection('${product.title.replace(/'/g, "\\'")}')" 
+                            class="w-full py-2.5 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
+                                isSelected 
+                                ? 'bg-cosmetic-champagne text-cosmetic-emeraldDark shadow-sm' 
+                                : 'bg-cosmetic-sand hover:bg-cosmetic-emerald text-cosmetic-emerald hover:text-white'
+                            }">
+                            <i data-lucide="${isSelected ? 'check' : 'plus'}" class="w-4 h-4"></i>
+                            <span>${isSelected ? 'Agregado a mi Lista' : 'Agregar a Cotización'}</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function resetFilters() {
+            currentCategory = 'todos';
+            searchQuery = '';
+            document.getElementById('product-search').value = '';
+            document.querySelectorAll('.filter-btn').forEach((b, idx) => {
+                if (idx === 0) {
+                    b.classList.add('bg-cosmetic-emerald', 'text-white', 'font-bold');
+                    b.classList.remove('bg-cosmetic-sand', 'text-cosmetic-charcoal', 'font-semibold');
+                } else {
+                    b.classList.remove('bg-cosmetic-emerald', 'text-white', 'font-bold');
+                    b.classList.add('bg-cosmetic-sand', 'text-cosmetic-charcoal', 'font-semibold');
+                }
+            });
+            renderProducts();
+        }
+
+        function toggleProductSelection(title) {
+            if (selectedProducts.has(title)) {
+                selectedProducts.delete(title);
+                showToast(`Removido: ${title}`);
+            } else {
+                selectedProducts.add(title);
+                showToast(`Agregado a tu cotización: ${title}`);
+            }
+            updateQuoteCart();
+            renderProducts();
+        }
+
+        function clearSelectedProducts() {
+            selectedProducts.clear();
+            updateQuoteCart();
+            renderProducts();
+            showToast('Lista de fórmulas limpiada');
+        }
+
+        function updateQuoteCart() {
+            const bar = document.getElementById('quote-cart-bar');
+            const countEl = document.getElementById('selected-count');
+            const previewEl = document.getElementById('selected-list-preview');
+            const detailsTextarea = document.getElementById('detalles');
+
+            const items = Array.from(selectedProducts);
+            countEl.textContent = items.length;
+
+            if (items.length > 0) {
+                bar.classList.remove('hidden');
+                previewEl.textContent = items.join(' · ');
+                detailsTextarea.value = `Me interesa cotizar desarrollo / maquila para las siguientes fórmulas:\n- ${items.join('\n- ')}\n\nComentarios adicionales o presentación deseada (ml/g): `;
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        function quickSelectService(serviceName) {
+            const selectEl = document.getElementById('tipo_servicio');
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value.includes(serviceName) || serviceName.includes(selectEl.options[i].value)) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+            scrollToQuote();
+            showToast(`Seleccionado: ${serviceName}`);
+        }
+
+        function scrollToQuote() {
+            document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function handleQuoteSubmit(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const marca = document.getElementById('marca').value.trim();
+            const servicio = document.getElementById('tipo_servicio').value;
+            const folio = 'COSP-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('quote-form').classList.add('hidden');
+            const successBox = document.getElementById('quote-success');
+            successBox.classList.remove('hidden');
+
+            document.getElementById('quote-folio-msg').innerHTML = `
+                Gracias, <strong>${nombre}</strong> (${marca}). Tu solicitud de <strong>${servicio}</strong> quedó registrada con el folio <strong>#${folio}</strong>. Nuestro equipo de químicos y desarrollo comercial se pondrá en contacto contigo a la brevedad.
+            `;
+
+            // Actualizar enlace de WhatsApp con el folio generado
+            const waText = encodeURIComponent(`Hola LABCOSP, acabo de registrar mi solicitud con folio #${folio} para ${marca} (${servicio}).`);
+            document.getElementById('whatsapp-direct-link').href = `https://wa.me/527770000000?text=${waText}`;
+
+            showToast(`Solicitud #${folio} enviada correctamente`);
+        }
+
+        function resetQuoteForm() {
+            document.getElementById('quote-form').reset();
+            document.getElementById('quote-form').classList.remove('hidden');
+            document.getElementById('quote-success').classList.add('hidden');
+            clearSelectedProducts();
+        }
+
+        function copyEmail() {
+            const email = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Correo copiado: ' + email);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
